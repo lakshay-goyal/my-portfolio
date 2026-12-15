@@ -6,6 +6,14 @@ This is the repo behind [lakshaygoyal.in](https://lakshaygoyal.in) — my little
 
 These are the projects featured on the site. Each one taught me something I couldn't have learned from a tutorial.
 
+### 🏢 [Crediblitz](https://crediblitz.online/) — AI-native digital agency (product)
+
+Not a side project: the agency product I run for B2B clients who want to take their business digital. A 141-question onboarding brief becomes the context for an AI build harness that researches competitors, proposes three design directions and builds the Shopify or WordPress store test-first behind visual-QA, accessibility and Lighthouse gates. Then SEO and email/WhatsApp/Pinterest agents take it to market, and premium agents keep watching engagement and retention through telemetry dashboards.
+
+### ⚒️ Forge — workflow harness CLI
+
+General-purpose agent harnesses are great if you're already technical. Forge is a harness built *only* for automations: describe one in plain language and it interviews you, researches the domain, designs, builds, verifies (L0–L4 plus fault-injected simulation), deploys a canary and monitors it, all on your own OpenRouter key. Go CLI, seven sandboxed Claude Agent SDK sub-agents in TypeScript/Python sidecars over JSON-RPC, memory with reflection, lossless-first context compaction, and exports to TypeScript, n8n, Python, CrewAI and LangGraph. [Code →](https://github.com/lakshay-goyal/harness-cli)
+
 ### 🤖 [Unlovable](https://unlovable.lakshaygoyal.in/) — AI-powered app builder
 
 Type a prompt, get a working web or mobile application. Lovable, but mine — hence the name. Under the hood: LangChain + LangGraph agents with RAG, code execution inside E2B sandboxes, WebSockets for live streaming of the build, Redis + PostgreSQL holding it all together in a Turborepo monorepo. There's also a second architecture variant I built from scratch on Kubernetes + Docker + Nginx specifically to handle scalable AI workloads — because one architecture is never enough. Also has a React Native mobile builder variant. [Code →](https://github.com/lakshay-goyal/Unlovable)

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import experiences from "./store/data/experiences.json";
 import majorProjects from "./store/data/majorProjects.json";
+import products from "./store/data/products.json";
 import skills from "./store/data/skills.json";
 import books from "./store/data/books.json";
 import PageRail from "./components/PageRail.jsx";
@@ -130,10 +131,18 @@ function BackLink({ href, children }) {
   return <a data-reveal className="inline-block self-start text-base text-zinc-600 no-underline transition-colors hover:text-zinc-900" href={href}>← {children}</a>;
 }
 
-function Section({ id, title, children }) {
+// `action` is an optional link shown at the right end of the heading row.
+function Section({ id, title, action, children }) {
+  const heading = <h2 data-reveal id={`${id}-heading`} className={action ? styles.sectionTitle.replace("mb-5", "m-0") : styles.sectionTitle}>{title}</h2>;
+
   return (
     <section id={id} className="scroll-mt-8" aria-labelledby={`${id}-heading`}>
-      <h2 data-reveal id={`${id}-heading`} className={styles.sectionTitle}>{title}</h2>
+      {action ? (
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          {heading}
+          <span data-reveal className="shrink-0 text-[15px] leading-6">{action}</span>
+        </div>
+      ) : heading}
       {children}
     </section>
   );
@@ -177,16 +186,12 @@ function Experience() {
   );
 }
 
-// Project list + demo video player, shared by Home ("Selected Work") and /projects.
-// `detailed` = one column, bigger previews and the full tech stack.
-function ProjectGallery({ detailed = false }) {
-  const [activeProject, setActiveProject] = useState(null);
-
+// Full-screen viewer for a project's demo video or architecture diagram.
+// `item.media` is "video" or "diagram"; shared by ProjectGallery and Products.
+function MediaDialog({ item, onClose }) {
   useEffect(() => {
-    if (!activeProject) return undefined;
-
     const handleKeyDown = (event) => {
-      if (event.key === "Escape") setActiveProject(null);
+      if (event.key === "Escape") onClose();
     };
 
     document.addEventListener("keydown", handleKeyDown);
@@ -195,71 +200,246 @@ function ProjectGallery({ detailed = false }) {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [activeProject]);
+  }, [onClose]);
 
-  const layout = detailed
-    ? "grid grid-cols-1 gap-y-14 max-[640px]:gap-y-10"
-    : "grid grid-cols-2 gap-x-6 gap-y-12 max-[640px]:grid-cols-1 max-[640px]:gap-y-10";
+  const isDiagram = item.media === "diagram";
+  const label = isDiagram ? `${item.title} architecture` : `${item.title} demo`;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] grid grid-cols-[minmax(0,1fr)] place-items-center overflow-y-auto bg-zinc-950/85 p-4 backdrop-blur-sm"
+      role="presentation"
+      onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <section className={isDiagram ? "w-full min-w-0 max-w-[1400px]" : "w-fit max-w-full"} role="dialog" aria-modal="true" aria-label={label}>
+        <div className="mb-3 flex items-center justify-between gap-4 text-white">
+          <h3 className="m-0 text-base font-medium">{label}</h3>
+          <button type="button" autoFocus className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20" onClick={onClose} aria-label={`Close ${isDiagram ? "diagram" : "video"}`}>×</button>
+        </div>
+        {isDiagram ? (
+          // Scrolls both ways so the diagram stays readable on small screens.
+          <div className="max-h-[calc(100dvh-8rem)] overflow-auto rounded-lg">
+            <img className="block h-auto w-full min-w-[960px]" src={item.diagram} alt={`${label} diagram`} />
+          </div>
+        ) : (
+          <video key={item.videoLink} className="mx-auto block h-auto w-auto max-h-[calc(100dvh-8rem)] max-w-[calc(100vw-2rem)] rounded-lg bg-black object-contain" src={item.videoLink} poster={item.image} controls autoPlay muted playsInline />
+        )}
+      </section>
+    </div>,
+    document.body,
+  );
+}
+
+function PlayGlyph() {
+  return <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><path d="M6 3.9c0-.6.65-.96 1.15-.63l7.1 4.6a1.35 1.35 0 0 1 0 2.26l-7.1 4.6A.75.75 0 0 1 6 14.1V3.9Z" /></svg>;
+}
+
+function ExpandGlyph() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5 9 7M2.5 13.5 7 9" />
+    </svg>
+  );
+}
+
+// Clickable cover image: plays the demo video, or opens the architecture diagram when there is no video.
+// `coverFit: "contain"` shows the whole image (e.g. a full diagram) on a `coverBg` backdrop instead of cropping it.
+function MediaCover({ item, title, onOpen, aspect }) {
+  const media = item.videoLink ? "video" : "diagram";
+  const fit = item.coverFit === "contain" ? "object-contain" : `object-cover ${media === "diagram" ? "object-left-top" : ""}`;
+
+  return (
+    <button
+      type="button"
+      className={`group relative block w-full cursor-pointer overflow-hidden rounded-lg border border-zinc-200 p-0 ${item.coverBg ? "" : "bg-zinc-100"} ${aspect}`}
+      style={item.coverBg ? { backgroundColor: item.coverBg } : undefined}
+      onClick={() => onOpen({ ...item, title, media })}
+      aria-label={media === "video" ? `Play ${title} demo` : `View ${title} architecture`}
+    >
+      <img className={`h-full w-full ${fit} transition-transform duration-300 group-hover:scale-[1.02]`} src={item.image} alt="" loading="lazy" />
+      <span className="absolute inset-0 grid place-items-center bg-zinc-950/0 transition-colors group-hover:bg-zinc-950/20">
+        <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-zinc-900 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+          {media === "video" ? <PlayGlyph /> : <ExpandGlyph />}
+        </span>
+      </span>
+    </button>
+  );
+}
+
+// "Live" / "Source" links. Demos and diagrams open from the cover image instead.
+function ProjectLinks({ item, className = "mt-3" }) {
+  if (!item.live && !item.github) return null;
+
+  return (
+    <p className={`m-0 flex flex-wrap gap-x-5 gap-y-1 text-[15px] leading-6 ${className}`}>
+      {item.live && <TextLink arrow href={item.live}>Live</TextLink>}
+      {item.github && <TextLink arrow href={item.github}>Source</TextLink>}
+    </p>
+  );
+}
+
+const cardGrid = "grid grid-cols-2 gap-x-6 gap-y-12 max-[640px]:grid-cols-1 max-[640px]:gap-y-10";
+
+// Home "Major Projects": one card per app (web and mobile separately).
+function ProjectGallery() {
+  const [activeItem, setActiveItem] = useState(null);
 
   return (
     <>
-      <div className={layout}>
+      <div className={cardGrid}>
         {majorProjects.map((project) => (
           <article data-reveal className="min-w-0" key={project.title}>
-            <button
-              type="button"
-              className={`group relative block w-full cursor-pointer overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100 p-0 ${detailed ? "aspect-[1.8]" : "aspect-[1.6]"}`}
-              onClick={() => setActiveProject(project)}
-              aria-label={`Play ${project.title} demo`}
-            >
-              <img className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" src={project.image} alt="" loading="lazy" />
-              <span className="absolute inset-0 grid place-items-center bg-zinc-950/0 transition-colors group-hover:bg-zinc-950/20">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-zinc-900 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><path d="M6 3.9c0-.6.65-.96 1.15-.63l7.1 4.6a1.35 1.35 0 0 1 0 2.26l-7.1 4.6A.75.75 0 0 1 6 14.1V3.9Z" /></svg>
-                </span>
-              </span>
-            </button>
+            <MediaCover item={project} title={project.title} onOpen={setActiveItem} aspect="aspect-[1.6]" />
             <h3 className={`mt-4 ${styles.title}`}>{project.title}</h3>
             <p className={`mt-1 ${styles.body}`}>{project.description}</p>
-            <p className={`mt-2 ${styles.meta}`}>{joinTags(detailed ? project.tech : project.tech.slice(0, 4))}</p>
-            <p className="m-0 mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] leading-6">
-              <button type="button" className={`cursor-pointer border-0 bg-transparent p-0 font-medium text-zinc-900 ${styles.link}`} onClick={() => setActiveProject(project)}>Demo</button>
-              {project.live && <TextLink arrow href={project.live}>Live</TextLink>}
-              <TextLink arrow href={project.github}>Source</TextLink>
-            </p>
+            <p className={`mt-2 ${styles.meta}`}>{joinTags(project.tech.slice(0, 4))}</p>
+            <ProjectLinks item={project} />
           </article>
         ))}
       </div>
 
-      {activeProject && (
-        createPortal(
-          <div
-            className="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-zinc-950/85 p-4 backdrop-blur-sm"
-            role="presentation"
-            onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveProject(null); }}
-          >
-            <section className="w-fit max-w-full" role="dialog" aria-modal="true" aria-label={`${activeProject.title} demo`}>
-              <div className="mb-3 flex items-center justify-between gap-4 text-white">
-                <h3 className="m-0 text-base font-medium">{activeProject.title}</h3>
-                <button type="button" autoFocus className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20" onClick={() => setActiveProject(null)} aria-label="Close video">×</button>
-              </div>
-              <video key={activeProject.videoLink} className="mx-auto block h-auto w-auto max-h-[calc(100dvh-8rem)] max-w-[calc(100vw-2rem)] rounded-lg bg-black object-contain" src={activeProject.videoLink} poster={activeProject.image} controls autoPlay muted playsInline />
-            </section>
-          </div>,
-          document.body,
-        )
-      )}
+      {activeItem && <MediaDialog item={activeItem} onClose={() => setActiveItem(null)} />}
     </>
+  );
+}
+
+// Home "Products": cover, name, role and a one-line description.
+function Products() {
+  const [activeItem, setActiveItem] = useState(null);
+
+  return (
+    <Section id="products" title="Products">
+      <div className={cardGrid}>
+        {products.map((product) => (
+          <article data-reveal className="min-w-0" key={product.name}>
+            <MediaCover item={product} title={product.name} onOpen={setActiveItem} aspect="aspect-[1.6]" />
+            <h3 className={`mt-4 ${styles.title}`}>{product.name}</h3>
+            <p className={`mt-0.5 ${styles.meta}`}>{product.role} · {product.kind}</p>
+            <p className={`mt-2 ${styles.body}`}>{product.description}</p>
+            <ProjectLinks item={product} />
+          </article>
+        ))}
+      </div>
+
+      {activeItem && <MediaDialog item={activeItem} onClose={() => setActiveItem(null)} />}
+    </Section>
   );
 }
 
 function FeaturedWork() {
   return (
-    <Section id="work" title="Selected Work">
+    <Section id="work" title="Major Projects" action={<a className={`font-medium text-zinc-900 ${styles.link}`} href="/projects">All projects →</a>}>
       <ProjectGallery />
-      <p data-reveal className="m-0 mt-10 text-[15px] leading-6">
-        <a className={`font-medium text-zinc-900 ${styles.link}`} href="/projects">All projects →</a>
-      </p>
+    </Section>
+  );
+}
+
+/* ---------- /projects: one consistent "showcase" layout for products and projects ---------- */
+
+// Name on the left, links on the right, then "meta" and the description.
+function ShowcaseHeader({ name, meta, description, links }) {
+  return (
+    <>
+      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h3 className="m-0 text-xl font-medium leading-8 tracking-[-.015em] text-zinc-900">{name}</h3>
+        <ProjectLinks item={links} className="shrink-0" />
+      </div>
+      <p className={`mt-0.5 ${styles.meta}`}>{meta}</p>
+      <p className={`mt-3 ${styles.body}`}>{description}</p>
+    </>
+  );
+}
+
+// The products' four key points, as a numbered 2 × 2 grid.
+function KeyPoints({ points }) {
+  return (
+    <ol className="m-0 mt-6 grid list-none grid-cols-2 gap-x-6 gap-y-6 p-0 max-[640px]:grid-cols-1">
+      {points.map((point, index) => (
+        <li className="min-w-0 border-t border-zinc-200 pt-4" key={point.title}>
+          <p className={styles.meta}>{String(index + 1).padStart(2, "0")}</p>
+          <h4 className="m-0 mt-1 text-base font-medium leading-6 text-zinc-900">{point.title}</h4>
+          <p className="m-0 mt-1 text-[15px] leading-[1.65] text-zinc-600">{point.copy}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function StackLine({ label, tech }) {
+  return (
+    <p className={`mt-2 ${styles.meta}`}>
+      <span className="font-medium text-zinc-700">{label}</span>{"  "}{joinTags(tech)}
+    </p>
+  );
+}
+
+const showcaseList = "flex flex-col gap-16 max-[640px]:gap-12";
+const showcaseItem = "min-w-0 border-t border-zinc-200 pt-10 first:border-t-0 first:pt-0 max-[640px]:pt-8";
+
+function ProductShowcase() {
+  const [activeItem, setActiveItem] = useState(null);
+
+  return (
+    <Section id="products" title="Products">
+      <p data-reveal className={`-mt-2 mb-8 ${styles.body}`}>Built and run for clients and users.</p>
+      <div className={showcaseList}>
+        {products.map((product) => (
+          <article data-reveal className={showcaseItem} key={product.name}>
+            <MediaCover item={product} title={product.name} onOpen={setActiveItem} aspect="aspect-[1.8]" />
+            <ShowcaseHeader name={product.name} meta={`${product.role} · ${product.kind}`} description={product.description} links={product} />
+            <KeyPoints points={product.stages} />
+            <div className="mt-6"><StackLine label="Built with" tech={product.tech} /></div>
+          </article>
+        ))}
+      </div>
+
+      {activeItem && <MediaDialog item={activeItem} onClose={() => setActiveItem(null)} />}
+    </Section>
+  );
+}
+
+// majorProjects.json lists each app separately; /projects shows each project once, web and mobile together.
+const projectGroups = Object.values(
+  majorProjects.reduce((groups, app) => {
+    (groups[app.group] ??= { name: app.group, apps: [] }).apps.push(app);
+    return groups;
+  }, {}),
+).map((group) => {
+  const web = group.apps.find((app) => app.platform === "Web") ?? group.apps[0];
+  return {
+    ...group,
+    kind: web.kind,
+    description: web.description,
+    links: { live: web.live, github: web.github },
+  };
+});
+
+function ProjectShowcase() {
+  const [activeItem, setActiveItem] = useState(null);
+
+  return (
+    <Section id="projects" title="Projects">
+      <p data-reveal className={`-mt-2 mb-8 ${styles.body}`}>Built end to end to learn how real systems work, each with a web and a mobile app.</p>
+      <div className={showcaseList}>
+        {projectGroups.map((group) => (
+          <article data-reveal className={showcaseItem} key={group.name}>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 max-[640px]:grid-cols-1">
+              {group.apps.map((app) => (
+                <figure className="m-0 min-w-0" key={app.title}>
+                  <MediaCover item={app} title={app.title} onOpen={setActiveItem} aspect="aspect-[1.6]" />
+                  <figcaption className={`mt-2 ${styles.meta}`}>{app.platform} · play demo</figcaption>
+                </figure>
+              ))}
+            </div>
+            <ShowcaseHeader name={group.name} meta={`${group.kind} · ${group.apps.map((app) => app.platform).join(" + ")}`} description={group.description} links={group.links} />
+            <div className="mt-4">
+              {group.apps.map((app) => <StackLine key={app.title} label={app.platform} tech={app.tech} />)}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {activeItem && <MediaDialog item={activeItem} onClose={() => setActiveItem(null)} />}
     </Section>
   );
 }
@@ -267,10 +447,8 @@ function FeaturedWork() {
 function ProjectsPage() {
   return (
     <div className={styles.page}>
-      <PageHeading title="Projects" paragraphs={["Products I’ve built end to end, from an AI app builder to a real-time trading platform, each with a web and a mobile app."]} />
-      <Section id="major-projects" title="Major Projects">
-        <ProjectGallery detailed />
-      </Section>
+      <ProductShowcase />
+      <ProjectShowcase />
     </div>
   );
 }
@@ -316,6 +494,7 @@ function HomePage() {
         title="About"
         paragraphs={["Just a curious builder with a bad habit of going down every damn rabbit hole, building random shit, and figuring out life beyond code."]}
       />
+      <Products />
       <Experience />
       <FeaturedWork />
       <Skills />
