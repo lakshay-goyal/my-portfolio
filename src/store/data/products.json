@@ -1,0 +1,84 @@
+[
+  {
+    "name": "Crediblitz",
+    "role": "Founder",
+    "kind": "B2B digital agency",
+    "description": "An AI-native agency that takes B2B clients from an onboarding brief to a live, marketed and monitored store.",
+    "stages": [
+      {
+        "title": "Onboarding",
+        "copy": "A guided 141-question brief captures the offer, audience, competitors, brand look and voice, platform and budget."
+      },
+      {
+        "title": "AI build harness",
+        "copy": "Researches competitors, proposes three design directions, then builds the Shopify or WordPress store test-first."
+      },
+      {
+        "title": "SEO & digital marketing",
+        "copy": "An SEO agent audits and fixes the live site; email, WhatsApp and Pinterest agents take it to market."
+      },
+      {
+        "title": "Maintenance & observability",
+        "copy": "Premium agents review engagement and retention, backed by telemetry dashboards, health checks and rollbacks."
+      }
+    ],
+    "tech": [
+      "Claude Code",
+      "LangGraph",
+      "Next.js",
+      "Convex",
+      "Shopify Hydrogen",
+      "WordPress",
+      "Playwright",
+      "Lighthouse CI"
+    ],
+    "image": "/Image/CrediblitzWorkflow.png",
+    "coverFit": "contain",
+    "coverBg": "#121212",
+    "live": "https://crediblitz.online/",
+    "diagram": "/diagrams/crediblitz-workflow.svg"
+  },
+  {
+    "name": "Forge — Workflow Harness CLI",
+    "role": "Creator",
+    "kind": "Workflow harness CLI",
+    "description": "A harness built only for automations: describe one in plain language and get it built, verified, deployed and monitored.",
+    "stages": [
+      {
+        "title": "Gated pipeline",
+        "copy": "Eight phases from intake to monitor, each signed off before the next one starts."
+      },
+      {
+        "title": "Sandboxed sub-agents",
+        "copy": "Seven Claude Agent SDK sub-agents in TypeScript or Python sidecars; every tool call is approved in Go."
+      },
+      {
+        "title": "Memory & compaction",
+        "copy": "Global and project memory with end-of-session reflection, plus lossless-first context compaction."
+      },
+      {
+        "title": "Verify & ship",
+        "copy": "L0–L4 checks, a fix loop and fault-injected simulation, then export to n8n, Python, CrewAI or LangGraph."
+      }
+    ],
+    "tech": [
+      "Go",
+      "Claude Agent SDK",
+      "OpenRouter",
+      "JSON-RPC Sidecars",
+      "Cobra",
+      "Bubble Tea",
+      "TypeScript",
+      "Python",
+      "n8n",
+      "LangGraph",
+      "CrewAI"
+    ],
+    "image": "/Image/ForgeArchitecture.png",
+    "coverFit": "contain",
+    "coverBg": "#121212",
+    "github": "https://github.com/lakshay-goyal/harness-cli",
+    "live": "",
+    "diagram": "/diagrams/forge-architecture.png"
+  }
+]
