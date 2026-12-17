@@ -307,22 +307,47 @@ const architectureItem = (name, initial) => ({ title: name, media: "diagram", in
 
 const cardGrid = "grid grid-cols-2 gap-x-6 gap-y-12 max-[640px]:grid-cols-1 max-[640px]:gap-y-10";
 
-// Home "Major Projects": one card per app (web and mobile separately).
+// majorProjects.json lists each app separately; home and /projects show each project once, web and mobile together.
+const projectGroups = Object.values(
+  majorProjects.reduce((groups, app) => {
+    (groups[app.group] ??= { name: app.group, apps: [] }).apps.push(app);
+    return groups;
+  }, {}),
+).map((group) => {
+  const web = group.apps.find((app) => app.platform === "Web") ?? group.apps[0];
+  return {
+    ...group,
+    kind: web.kind,
+    description: web.description,
+    platforms: group.apps.map((app) => app.platform).join(" + "),
+    links: { live: web.live, github: web.github },
+  };
+});
+
+// Home "Major Projects": one full-width row per project, its web and mobile demos side by side.
 function ProjectGallery() {
   const [activeItem, setActiveItem] = useState(null);
 
   return (
     <>
-      <div className={cardGrid}>
-        {majorProjects.map((project) => (
-          <article data-reveal className="min-w-0" key={project.title}>
-            <MediaCover item={project} title={project.title} onOpen={setActiveItem} aspect="aspect-[1.6]" />
-            <h3 className={`mt-4 ${styles.title}`}>{project.title}</h3>
-            <p className={`mt-1 ${styles.body}`}>{project.description}</p>
-            <p className={`mt-2 ${styles.meta}`}>{joinTags(project.tech.slice(0, 4))}</p>
+      <div className="flex flex-col gap-12 max-[640px]:gap-10">
+        {projectGroups.map((group) => (
+          <article data-reveal className="min-w-0" key={group.name}>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 max-[640px]:grid-cols-1">
+              {group.apps.map((app) => (
+                <figure className="m-0 min-w-0" key={app.title}>
+                  <MediaCover item={app} title={app.title} onOpen={setActiveItem} aspect="aspect-[1.6]" />
+                  <figcaption className={`mt-2 ${styles.meta}`}>{app.platform}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <h3 className={`mt-4 ${styles.title}`}>{group.name}</h3>
+            <p className={`mt-0.5 ${styles.meta}`}>{group.kind} · {group.platforms}</p>
+            <p className={`mt-2 ${styles.body}`}>{group.description}</p>
+            <p className={`mt-2 ${styles.meta}`}>{joinTags([...new Set(group.apps.flatMap((app, index) => app.tech.slice(0, index === 0 ? 3 : 2)))])}</p>
             <ProjectLinks
-              item={project}
-              onArchitecture={project.platform === "Web" && hasArchitecture(project.group) ? () => setActiveItem(architectureItem(project.group)) : undefined}
+              item={group.links}
+              onArchitecture={hasArchitecture(group.name) ? () => setActiveItem(architectureItem(group.name)) : undefined}
             />
           </article>
         ))}
@@ -432,22 +457,6 @@ function ProductShowcase() {
   );
 }
 
-// majorProjects.json lists each app separately; /projects shows each project once, web and mobile together.
-const projectGroups = Object.values(
-  majorProjects.reduce((groups, app) => {
-    (groups[app.group] ??= { name: app.group, apps: [] }).apps.push(app);
-    return groups;
-  }, {}),
-).map((group) => {
-  const web = group.apps.find((app) => app.platform === "Web") ?? group.apps[0];
-  return {
-    ...group,
-    kind: web.kind,
-    description: web.description,
-    links: { live: web.live, github: web.github },
-  };
-});
-
 function ProjectShowcase() {
   const [activeItem, setActiveItem] = useState(null);
 
@@ -465,7 +474,7 @@ function ProjectShowcase() {
                 </figure>
               ))}
             </div>
-            <ShowcaseHeader name={group.name} meta={`${group.kind} · ${group.apps.map((app) => app.platform).join(" + ")}`} description={group.description} links={group.links} />
+            <ShowcaseHeader name={group.name} meta={`${group.kind} · ${group.platforms}`} description={group.description} links={group.links} />
             <div className="mt-4">
               {group.apps.map((app) => <StackLine key={app.title} label={app.platform} tech={app.tech} />)}
             </div>
