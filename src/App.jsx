@@ -492,7 +492,7 @@ function HomePage() {
     <div className={styles.page}>
       <PageHeading
         title="About"
-        paragraphs={["Just a curious builder with a bad habit of going down every damn rabbit hole, building random shit, and figuring out life beyond code."]}
+        paragraphs={["A curious builder with a habit of going down every rabbit hole. I work across web, mobile, infra and AI agents, whatever it takes to turn an idea into a working product."]}
       />
       <Products />
       <Experience />
@@ -516,9 +516,9 @@ function AboutPage() {
       <Section id="curious" title="What keeps me curious">
         <Lead
           paragraphs={[
-            "Just a developer who loves building random shit, experimenting with everything, messing things up, and learning along the way.",
-            "I have a bad habit of wanting to become a polymath — from code, AI, and design to philosophy, psychology, politics, and every other shitty thing life has to offer. Don’t mistake me for a generalist, though. I love going deep into every rabbit hole.",
-            "I love being a developer, but hell no, I'm not spending my entire life just coding. Wanna be that 60-year-old grandpa still trying to figure out some new shit while living every bit of life.",
+            "I’m a developer who loves building things, experimenting with everything, breaking a few of them and learning along the way.",
+            "I have a bit of a polymath streak: code, AI and design, but also philosophy, psychology and politics. That breadth is why I’m comfortable across the whole stack, and I still go all the way down every rabbit hole I pick.",
+            "I love being a developer, but life is more than code. I want to be the 60-year-old who is still figuring out something new and living every bit of it.",
           ]}
         />
       </Section>

@@ -1,17 +1,22 @@
 [
   {
     "title": "Web Development",
-    "tools": ["MongoDB", "Express", "React", "Node.js", "Next.js", "Remix", "Turborepo", "PostgreSQL", "Prisma"],
-    "also": ["API Development"]
+    "tools": ["TypeScript", "React", "Next.js", "Node.js", "Express", "Remix", "Turborepo", "Prisma", "MongoDB"],
+    "also": ["API Development", "WebSockets", "Real-time systems"]
   },
   {
     "title": "Mobile Development",
     "tools": ["React Native", "Expo"],
-    "also": ["API Connectivity"]
+    "also": ["NativeWind", "EAS"]
   },
   {
     "title": "AI",
-    "tools": ["Python", "FastAPI", "LangChain", "LangGraph"],
-    "also": ["Machine Learning", "Deep Learning", "NLP", "Computer Vision", "GenAI", "AI Agents", "AI Applications"]
+    "tools": ["Python", "FastAPI", "LangChain", "LangGraph", "Claude Agent SDK"],
+    "also": ["AI Agents", "Agent harnesses", "RAG", "E2B Sandboxes", "OpenRouter", "NLP", "Machine Learning"]
+  },
+  {
+    "title": "Backend & Infra",
+    "tools": ["Go", "PostgreSQL", "Redis", "Docker", "Kubernetes"],
+    "also": ["AWS", "CI/CD", "TimescaleDB", "Pub/Sub"]
   }
 ]
