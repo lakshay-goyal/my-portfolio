@@ -5,10 +5,26 @@ import majorProjects from "./store/data/majorProjects.json";
 import products from "./store/data/products.json";
 import skills from "./store/data/skills.json";
 import books from "./store/data/books.json";
+import architectures from "./store/data/architectures.json";
 import PageRail from "./components/PageRail.jsx";
 import ContactRail from "./components/ContactRail.jsx";
 import useStreamReveal from "./components/useStreamReveal.js";
 import brandIcons from "./components/brandIcons.js";
+import ArchitectureExplorer from "./components/ArchitectureExplorer.jsx";
+import SketchDiagram from "./components/SketchDiagram.jsx";
+
+// Hand-drawn architecture diagrams redrawn as interactive SVG (src/store/data/sketches/*.json), keyed by project name.
+const sketches = Object.fromEntries(
+  Object.values(import.meta.glob("./store/data/sketches/*.json", { eager: true, import: "default" })).map((meta) => [meta.name, meta]),
+);
+const hasArchitecture = (name) => Boolean(sketches[name] || architectures[name]);
+
+// A project's architecture: the interactive SVG sketch when there is one, otherwise the annotated image.
+// `initial` is where to start (a tour step for images, a mode for sketches); `onExpand` gets the current one.
+function Architecture({ name, immersive = false, initial, onExpand }) {
+  if (sketches[name]) return <SketchDiagram meta={sketches[name]} immersive={immersive} initialMode={initial ?? undefined} onExpand={onExpand} />;
+  return <ArchitectureExplorer diagram={architectures[name]} immersive={immersive} initialStep={initial ?? -1} onExpand={onExpand} />;
+}
 
 function ArrowIcon() {
   return (
@@ -216,7 +232,9 @@ function MediaDialog({ item, onClose }) {
           <h3 className="m-0 text-base font-medium">{label}</h3>
           <button type="button" autoFocus className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 text-2xl leading-none text-white transition hover:bg-white/20" onClick={onClose} aria-label={`Close ${isDiagram ? "diagram" : "video"}`}>×</button>
         </div>
-        {isDiagram ? (
+        {isDiagram && hasArchitecture(item.title) ? (
+          <Architecture name={item.title} immersive initial={item.initial} />
+        ) : isDiagram ? (
           // Scrolls both ways so the diagram stays readable on small screens.
           <div className="max-h-[calc(100dvh-8rem)] overflow-auto rounded-lg">
             <img className="block h-auto w-full min-w-[960px]" src={item.diagram} alt={`${label} diagram`} />
@@ -267,16 +285,25 @@ function MediaCover({ item, title, onOpen, aspect }) {
 }
 
 // "Live" / "Source" links. Demos and diagrams open from the cover image instead.
-function ProjectLinks({ item, className = "mt-3" }) {
-  if (!item.live && !item.github) return null;
+// `onArchitecture` adds an "Architecture" button that opens the interactive diagram.
+function ProjectLinks({ item, className = "mt-3", onArchitecture }) {
+  if (!item.live && !item.github && !onArchitecture) return null;
 
   return (
     <p className={`m-0 flex flex-wrap gap-x-5 gap-y-1 text-[15px] leading-6 ${className}`}>
       {item.live && <TextLink arrow href={item.live}>Live</TextLink>}
       {item.github && <TextLink arrow href={item.github}>Source</TextLink>}
+      {onArchitecture && (
+        <button type="button" className={`cursor-pointer border-0 bg-transparent p-0 text-[15px] font-medium leading-6 text-zinc-900 ${styles.link} [&_svg]:ml-1 [&_svg]:inline-block [&_svg]:align-[-2px] [&_svg]:text-zinc-500`} onClick={onArchitecture}>
+          Architecture<ExpandGlyph />
+        </button>
+      )}
     </p>
   );
 }
+
+// Opens a project's architecture in the full-screen dialog, optionally at a tour step.
+const architectureItem = (name, initial) => ({ title: name, media: "diagram", initial });
 
 const cardGrid = "grid grid-cols-2 gap-x-6 gap-y-12 max-[640px]:grid-cols-1 max-[640px]:gap-y-10";
 
@@ -293,7 +320,10 @@ function ProjectGallery() {
             <h3 className={`mt-4 ${styles.title}`}>{project.title}</h3>
             <p className={`mt-1 ${styles.body}`}>{project.description}</p>
             <p className={`mt-2 ${styles.meta}`}>{joinTags(project.tech.slice(0, 4))}</p>
-            <ProjectLinks item={project} />
+            <ProjectLinks
+              item={project}
+              onArchitecture={project.platform === "Web" && hasArchitecture(project.group) ? () => setActiveItem(architectureItem(project.group)) : undefined}
+            />
           </article>
         ))}
       </div>
@@ -385,7 +415,11 @@ function ProductShowcase() {
       <div className={showcaseList}>
         {products.map((product) => (
           <article data-reveal className={showcaseItem} key={product.name}>
-            <MediaCover item={product} title={product.name} onOpen={setActiveItem} aspect="aspect-[1.8]" />
+            {hasArchitecture(product.name) ? (
+              <Architecture name={product.name} onExpand={(initial) => setActiveItem(architectureItem(product.name, initial))} />
+            ) : (
+              <MediaCover item={product} title={product.name} onOpen={setActiveItem} aspect="aspect-[1.8]" />
+            )}
             <ShowcaseHeader name={product.name} meta={`${product.role} · ${product.kind}`} description={product.description} links={product} />
             <KeyPoints points={product.stages} />
             <div className="mt-6"><StackLine label="Built with" tech={product.tech} /></div>
@@ -435,6 +469,12 @@ function ProjectShowcase() {
             <div className="mt-4">
               {group.apps.map((app) => <StackLine key={app.title} label={app.platform} tech={app.tech} />)}
             </div>
+            {hasArchitecture(group.name) && (
+              <div className="mt-8">
+                <h4 className="m-0 mb-3 text-base font-medium leading-6 text-zinc-900">Architecture</h4>
+                <Architecture name={group.name} onExpand={(initial) => setActiveItem(architectureItem(group.name, initial))} />
+              </div>
+            )}
           </article>
         ))}
       </div>

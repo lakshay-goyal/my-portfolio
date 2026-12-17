@@ -225,3 +225,215 @@
     animation: none;
   }
 }
+
+/* Architecture explorer (components/ArchitectureExplorer.jsx). The diagrams are dark in both themes. */
+.arch-viewport {
+  background: #121212;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.arch-viewport:focus-visible {
+  outline: 2px solid #71717a;
+  outline-offset: 3px;
+}
+
+.arch-dark .arch-viewport {
+  border-color: rgb(255 255 255 / 14%) !important;
+}
+
+.arch-loading {
+  color: rgb(255 255 255 / 55%);
+}
+
+.arch-spotlight {
+  box-shadow: 0 0 0 100000px rgb(9 9 11 / 62%);
+  outline-style: solid;
+  outline-color: rgb(255 255 255 / 85%);
+  transition: opacity 320ms ease;
+}
+
+.arch-marker {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  background: rgb(24 24 27 / 88%);
+  color: #fafafa;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 45%);
+}
+
+.arch-marker:hover,
+.arch-marker[data-active] {
+  background: #fafafa;
+  color: #18181b;
+  border-color: #fafafa;
+}
+
+.arch-tool {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 999px;
+  background: rgb(24 24 27 / 82%);
+  color: #fafafa;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.arch-tool:hover:not(:disabled) {
+  background: rgb(63 63 70 / 92%);
+}
+
+.arch-tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.arch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: 1px solid #e4e4e7;
+  border-radius: 999px;
+  background: transparent;
+  color: #3f3f46;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.arch-pill:hover:not(:disabled):not([aria-pressed="true"]) {
+  border-color: #a1a1aa;
+  color: #18181b;
+}
+
+.arch-pill[aria-pressed="true"] {
+  border-color: #18181b;
+  background: #18181b;
+  color: #fafafa;
+}
+
+.arch-pill:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.arch-pill-icon {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+}
+
+.dark .arch-pill,
+.arch-dark .arch-pill {
+  border-color: rgb(255 255 255 / 18%);
+  color: #d4d4d8;
+}
+
+.dark .arch-pill:hover:not(:disabled):not([aria-pressed="true"]),
+.arch-dark .arch-pill:hover:not(:disabled):not([aria-pressed="true"]) {
+  border-color: rgb(255 255 255 / 45%);
+  color: #fafafa;
+}
+
+.dark .arch-pill[aria-pressed="true"],
+.arch-dark .arch-pill[aria-pressed="true"] {
+  border-color: #fafafa;
+  background: #fafafa;
+  color: #18181b;
+}
+
+/* Inline text buttons in diagram captions. */
+.sd-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgb(161 161 170 / 60%);
+  text-underline-offset: 3px;
+}
+
+.sd-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Excalifont (Excalidraw’s hand-drawn font, SIL OFL 1.1) for the sketch diagrams; files load only when used. */
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Regular-349fac6ca4700ffec595a7150a0d1e1d.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+462-463, U+472-475, U+4D8-4D9, U+4E2-4E3, U+4E6-4E9, U+4EE-4EF;
+}
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Regular-3f2c5db56cc93c5a6873b1361d730c16.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+2C7, U+2D8-2D9, U+2DB, U+2DD, U+302, U+306-307, U+30A-30C, U+326-328, U+212E, U+2211, U+FB01-FB02;
+}
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Regular-41b173a47b57366892116a575a43e2b6.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+37E, U+384-38A, U+38C, U+38E-393, U+395-3A1, U+3A3-3A8, U+3AA-3CF, U+3D7;
+}
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Regular-623ccf21b21ef6b3a0d87738f77eb071.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+300-301, U+303;
+}
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Regular-a88b72a24fb54c9f94e3b5fdaa7481c9.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-A3, U+A5-A6, U+A8-AB, U+AD-B1, U+B4, U+B6-B8, U+BA-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2020, U+2022, U+2024-2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2212;
+}
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Regular-b9dcf9d2e50a1eaf42fc664b50a3fd0d.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+400-45F, U+490-491, U+2116;
+}
+@font-face {
+  font-family: "Excalifont";
+  src: url("/fonts/excalifont/Excalifont-Regular-be310b9bcd4f1a43f571c46df7809174.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+100-130, U+132-137, U+139-149, U+14C-151, U+154-17E, U+192, U+1FC-1FF, U+218-21B, U+237, U+1E80-1E85, U+1EF2-1EF3, U+2113;
+}
+
+/* Sketch diagrams (components/SketchDiagram.jsx). */
+.sk [data-el] {
+  transition: opacity 280ms ease;
+}
+
+.sk [data-el][data-dim] {
+  opacity: 0.07;
+}
+
+.sk-hit {
+  cursor: pointer;
+  stroke: transparent;
+  outline: none;
+  transition: stroke 150ms ease;
+}
+
+.sk-hit:hover {
+  stroke: rgb(255 255 255 / 22%);
+}
+
+.sk-hit[data-selected],
+.sk-hit:focus-visible {
+  stroke: rgb(255 255 255 / 55%);
+}

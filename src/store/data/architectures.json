@@ -1,0 +1,138 @@
+{
+  "Crediblitz": {
+    "title": "Crediblitz — end-to-end workflow",
+    "src": "/diagrams/crediblitz-workflow.svg",
+    "width": 3020,
+    "height": 2380,
+    "steps": [
+      {
+        "title": "Foundation",
+        "copy": "Built once: a design system, Shopify and WordPress boilerplates, and the ./agency CLI that wraps the AI build harness. Every boilerplate ships one-time, premium and core plugins (email, WhatsApp, Pinterest, SEO, telemetry, commerce), each with its own AI agent.",
+        "region": [
+          0.035,
+          0.125,
+          0.93,
+          0.15
+        ]
+      },
+      {
+        "title": "Onboarding & context",
+        "copy": "Per client, the questionnaire flows through the onboarding portal and admin dashboard into ./agency new, which scaffolds a client folder. Agents then explore the codebase, capture requirements and research competitors to build the full client context.",
+        "region": [
+          0.035,
+          0.3,
+          0.93,
+          0.105
+        ]
+      },
+      {
+        "title": "AI build",
+        "copy": "The harness goes from catalog and scope to three design concepts. After owner approval it layers the design system, generates product images, then plans, tests, implements, reviews and visually QAs every task before the build is verified.",
+        "region": [
+          0.035,
+          0.43,
+          0.93,
+          0.08
+        ]
+      },
+      {
+        "title": "Launch & SEO",
+        "copy": "The store deploys to Shopify Oxygen or WordPress on a VPS. An SEO agent audits URLs, content, on-page, technical, Core Web Vitals and off-page; fixes ship after owner approval and are re-audited until SEO is validated.",
+        "region": [
+          0.035,
+          0.535,
+          0.93,
+          0.13
+        ]
+      },
+      {
+        "title": "Digital marketing",
+        "copy": "Email, WhatsApp and Pinterest agents set up flows, a chatbot and pins. Premium agents add daily, weekly and monthly reviews, retention and lead tracking, and campaigns that reach customers only after owner approval.",
+        "region": [
+          0.035,
+          0.69,
+          0.93,
+          0.13
+        ]
+      },
+      {
+        "title": "Monitoring & dashboards",
+        "copy": "Every send, reply and pin becomes an agent event. Metrics roll up into store, premium, agency-admin and client dashboards, while health checks, failure detection, retry / rollback / hold and audit logs keep each store safe.",
+        "region": [
+          0.035,
+          0.85,
+          0.93,
+          0.105
+        ]
+      }
+    ]
+  },
+  "Forge — Workflow Harness CLI": {
+    "title": "Forge — system architecture",
+    "src": "/diagrams/forge-architecture.webp",
+    "width": 3200,
+    "height": 2373,
+    "steps": [
+      {
+        "title": "Describe the idea",
+        "copy": "You describe an automation in plain language to the Forge CLI, written in Go with Cobra and a Bubble Tea TUI. forge login stores the OpenRouter key, model and framework.",
+        "region": [
+          0.03,
+          0.15,
+          0.21,
+          0.16
+        ]
+      },
+      {
+        "title": "Agent session & memory",
+        "copy": "An agent loop of up to 80 steps with 22 tools streams chat from the LLM over OpenRouter. Global and project memory is loaded into the prompt, reflected on at the end of each session with your approval, and compacted: lossless first, then an LLM summary that keeps the newest 30%.",
+        "region": [
+          0.26,
+          0.08,
+          0.43,
+          0.23
+        ]
+      },
+      {
+        "title": "Gated pipeline",
+        "copy": "A phase state machine runs intake, research, design, build, verify (L0–L4, with a fix loop), simulate, deploy and monitor. You sign a gate at each step, and phases hand off through state.json and artifacts.",
+        "region": [
+          0.4,
+          0.3,
+          0.49,
+          0.17
+        ]
+      },
+      {
+        "title": "Sandboxed sub-agents",
+        "copy": "Each phase spawns a sub-agent over JSON-RPC 2.0 stdio in a TypeScript or Python Claude Agent SDK sidecar: interviewer, researcher, architect, builder, spec reviewer, verifier and an isolated judge. Every tool call passes a fail-closed tool gate in Go and is logged, redacted, to events.jsonl.",
+        "region": [
+          0.14,
+          0.51,
+          0.49,
+          0.26
+        ]
+      },
+      {
+        "title": "Adapters",
+        "copy": "Sub-agents reach the outside world through adapters: web search and fetch, a Codex judge, crontab / launchd scheduling, git, node and python processes, and MCP connectors. Research runs six facets in parallel and verifies every quote.",
+        "region": [
+          0.65,
+          0.51,
+          0.24,
+          0.26
+        ]
+      },
+      {
+        "title": "Generated workflow",
+        "copy": "The verified workflow ships as a TypeScript project with exports to n8n, the Agent SDK, Python, CrewAI or LangGraph, a canary deploy, monitors for success, latency, cost and judge drift, plus versions, rollback, alerts and an HTML report sent back to you.",
+        "region": [
+          0.26,
+          0.8,
+          0.63,
+          0.14
+        ]
+      }
+    ]
+  }
+}

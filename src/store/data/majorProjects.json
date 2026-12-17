@@ -7,13 +7,14 @@
     "description": "An AI app builder that turns a prompt into a working web application, generated and run in a live sandbox.",
     "tech": [
       "Turborepo",
-      "Expo",
       "E2B Sandbox",
-      "Redis",
-      "WebSocket",
+      "Redis Streams",
       "PostgreSQL",
+      "WebSocket",
+      "SSE",
       "LangChain",
-      "LangGraph",
+      "OpenRouter",
+      "Qdrant",
       "RAG"
     ],
     "image": "/Image/UnlovableWeb.png",
@@ -45,11 +46,12 @@
     "description": "A CFD trading platform for crypto with real-time prices streamed over WebSockets.",
     "tech": [
       "Turborepo",
-      "Redis",
-      "Pub/Sub",
-      "TimescaleDB",
+      "Bun",
+      "Express",
+      "Redis Streams",
+      "Convex",
       "WebSocket",
-      "PostgreSQL"
+      "better-auth"
     ],
     "image": "/Image/ExnessWeb.png",
     "github": "https://github.com/lakshay-goyal/Exness",
