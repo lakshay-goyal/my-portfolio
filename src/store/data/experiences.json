@@ -2,17 +2,26 @@
   {
     "company": "Testsigma",
     "url": "https://testsigma.com/",
-    "role": "Software Engineer",
+    "role": "AI/Software Engineer",
     "period": "July 2026 — Present",
     "location": "Bangalore, India",
-    "summary": "Building AI agents, product features and third-party integrations that make test automation a little less painful, jumping between backend, frontend and infra."
+    "summary": "Build AI agents for test automation, optimize their cost, latency, and accuracy, and improve Arcus performance across backend, frontend, and infrastructure.",
+    "employmentType": "Full-time"
   },
   {
-    "company": "FOZO",
-    "url": "https://getfozo.in",
+    "company": "Fozo",
+    "url": "https://getfozo.in/",
     "role": "Founding Engineer",
-    "period": "Dec 2025 — June 2026",
+    "period": "December 2023 — June 2026",
     "location": "Bangalore, India",
-    "summary": "Built a surplus-food delivery platform from scratch: the React Native / Expo app, the Next.js admin and backend, AWS infrastructure, CI/CD and all the chaos in between."
+    "summary": "Built the mobile app for a surplus-food delivery platform from scratch with React Native and Expo. Developed customer features, admin tools, and backend services, and managed AWS infrastructure, CI/CD, and production operations.",
+    "employmentType": "Full-time"
+  },
+  {
+    "company": "Heeman",
+    "url": "https://heeman.in/",
+    "role": "E-commerce & Digital Marketing Intern",
+    "period": "January 2023 — December 2023",
+    "summary": "Built and maintained Heeman’s Shopify storefront. Managed email and WhatsApp marketing and SEO, and handled customer inquiries and support."
   }
 ]

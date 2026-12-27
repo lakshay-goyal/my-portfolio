@@ -193,7 +193,11 @@ function Experience() {
             <h3 className={styles.title}>
               {experience.role} at <TextLink href={experience.url}>{experience.company}</TextLink>
             </h3>
-            <p className={`mt-0.5 ${styles.meta}`}>{experience.location} · Full-time</p>
+            {(experience.location || experience.employmentType) && (
+              <p className={`mt-0.5 ${styles.meta}`}>
+                {[experience.location, experience.employmentType].filter(Boolean).join(" · ")}
+              </p>
+            )}
             <p className={`mt-2 ${styles.body}`}>{experience.summary}</p>
           </div>
         </article>
