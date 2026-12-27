@@ -18,7 +18,7 @@
       "RAG"
     ],
     "image": "/Image/UnlovableWeb.png",
-    "github": "https://github.com/lakshay-goyal/Unlovable",
+    "github": "https://github.com/lakshay-goyal/unlovable/",
     "live": "https://unlovable.lakshaygoyal.in/",
     "videoLink": "/video/UnlovableWeb.mp4"
   },
@@ -34,7 +34,7 @@
       "EAS"
     ],
     "image": "/Image/UnlovableMobile.png",
-    "github": "https://github.com/lakshay-goyal/Unlovable",
+    "github": "https://github.com/lakshay-goyal/unlovable/",
     "live": "",
     "videoLink": "/video/UnlovableMobile.mp4"
   },
@@ -54,7 +54,7 @@
       "better-auth"
     ],
     "image": "/Image/ExnessWeb.png",
-    "github": "https://github.com/lakshay-goyal/Exness",
+    "github": "https://github.com/lakshay-goyal/exness",
     "live": "https://exness.lakshaygoyal.in/",
     "videoLink": "/video/ExnessWeb.mp4"
   },
@@ -70,7 +70,7 @@
       "EAS"
     ],
     "image": "/Image/ExnessMobile.png",
-    "github": "https://github.com/lakshay-goyal/Exness",
+    "github": "https://github.com/lakshay-goyal/exness",
     "live": "",
     "videoLink": "/video/ExnessMobile.mp4"
   }
