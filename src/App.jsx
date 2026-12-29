@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import experiences from "./store/data/experiences.json";
 import majorProjects from "./store/data/majorProjects.json";
+import notes from "./store/data/notes.json";
 import products from "./store/data/products.json";
 import skills from "./store/data/skills.json";
 import books from "./store/data/books.json";
@@ -404,6 +405,20 @@ function FeaturedWork() {
   );
 }
 
+function Notes() {
+  return (
+    <Section id="notes" title="Notes">
+      <ul className="m-0 grid list-none grid-cols-2 gap-x-6 p-0 max-[640px]:grid-cols-1">
+        {notes.map((note) => (
+          <li data-reveal className="min-w-0 border-t border-zinc-200 py-3" key={note.url}>
+            <TextLink href={note.url} arrow>{note.title}</TextLink>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
 /* ---------- /projects: one consistent "showcase" layout for products and projects ---------- */
 
 // Name on the left, links on the right, then "meta" and the description.
@@ -554,6 +569,7 @@ function HomePage() {
       <Products />
       <Experience />
       <FeaturedWork />
+      <Notes />
       <Skills />
     </div>
   );
