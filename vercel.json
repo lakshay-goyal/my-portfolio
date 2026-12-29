@@ -6,7 +6,7 @@
       "has": [
         {
           "type": "host",
-          "value": "harness\\.notes\\.lakshaygoyal\\.in"
+          "value": "harness.notes.lakshaygoyal.in"
         }
       ],
       "destination": "https://harness-vault.vercel.app/:path*"
