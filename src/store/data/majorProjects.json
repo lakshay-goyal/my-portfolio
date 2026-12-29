@@ -3,7 +3,7 @@
     "title": "Voice Agent",
     "group": "Voice Agent",
     "platform": "Backend",
-    "kind": "AI commerce platform",
+    "kind": "AI calling platform for e-commerce support",
     "description": "A multi-tenant platform for inbound and outbound AI calls. Agents look up orders and hand off to human support, while the platform processes transcripts, follow-ups, and billing.",
     "tech": [
       "Python",
