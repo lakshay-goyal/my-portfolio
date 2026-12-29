@@ -311,7 +311,7 @@ const architectureItem = (name, initial) => ({ title: name, media: "diagram", in
 
 const cardGrid = "grid grid-cols-2 gap-x-6 gap-y-12 max-[640px]:grid-cols-1 max-[640px]:gap-y-10";
 
-// majorProjects.json lists each app separately; home and /projects show each project once, web and mobile together.
+// Group the entries for projects that have multiple apps.
 const projectGroups = Object.values(
   majorProjects.reduce((groups, app) => {
     (groups[app.group] ??= { name: app.group, apps: [] }).apps.push(app);
@@ -328,23 +328,30 @@ const projectGroups = Object.values(
   };
 });
 
-// Home "Major Projects": one full-width row per project, its web and mobile demos side by side.
+function ProjectMedia({ apps, onOpen, showAction = false }) {
+  return (
+    <div className={apps.length > 1 ? "grid grid-cols-2 gap-x-4 gap-y-6 max-[640px]:grid-cols-1" : ""}>
+      {apps.map((app) => (
+        <figure className="m-0 min-w-0" key={app.title}>
+          <MediaCover item={app} title={app.title} onOpen={onOpen} aspect="aspect-[1.6]" />
+          <figcaption className={`mt-2 ${styles.meta}`}>
+            {app.platform}{(showAction || apps.length === 1) && (app.videoLink ? " · play demo" : " · view architecture")}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 function ProjectGallery() {
   const [activeItem, setActiveItem] = useState(null);
 
   return (
     <>
-      <div className="flex flex-col gap-12 max-[640px]:gap-10">
+      <div className={cardGrid}>
         {projectGroups.map((group) => (
-          <article data-reveal className="min-w-0" key={group.name}>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6 max-[640px]:grid-cols-1">
-              {group.apps.map((app) => (
-                <figure className="m-0 min-w-0" key={app.title}>
-                  <MediaCover item={app} title={app.title} onOpen={setActiveItem} aspect="aspect-[1.6]" />
-                  <figcaption className={`mt-2 ${styles.meta}`}>{app.platform}</figcaption>
-                </figure>
-              ))}
-            </div>
+          <article data-reveal className={`min-w-0 ${group.apps.length > 1 ? "col-span-full" : ""}`} key={group.name}>
+            <ProjectMedia apps={group.apps} onOpen={setActiveItem} />
             <h3 className={`mt-4 ${styles.title}`}>{group.name}</h3>
             <p className={`mt-0.5 ${styles.meta}`}>{group.kind} · {group.platforms}</p>
             <p className={`mt-2 ${styles.body}`}>{group.description}</p>
@@ -466,18 +473,11 @@ function ProjectShowcase() {
 
   return (
     <Section id="projects" title="Projects">
-      <p data-reveal className={`-mt-2 mb-8 ${styles.body}`}>Built end to end to learn how real systems work, each with a web and a mobile app.</p>
+      <p data-reveal className={`-mt-2 mb-8 ${styles.body}`}>Built end to end to learn how real systems work.</p>
       <div className={showcaseList}>
         {projectGroups.map((group) => (
           <article data-reveal className={showcaseItem} key={group.name}>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6 max-[640px]:grid-cols-1">
-              {group.apps.map((app) => (
-                <figure className="m-0 min-w-0" key={app.title}>
-                  <MediaCover item={app} title={app.title} onOpen={setActiveItem} aspect="aspect-[1.6]" />
-                  <figcaption className={`mt-2 ${styles.meta}`}>{app.platform} · play demo</figcaption>
-                </figure>
-              ))}
-            </div>
+            <ProjectMedia apps={group.apps} onOpen={setActiveItem} showAction />
             <ShowcaseHeader name={group.name} meta={`${group.kind} · ${group.platforms}`} description={group.description} links={group.links} />
             <div className="mt-4">
               {group.apps.map((app) => <StackLine key={app.title} label={app.platform} tech={app.tech} />)}

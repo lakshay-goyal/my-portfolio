@@ -1,5 +1,45 @@
 [
   {
+    "title": "Voice Agent",
+    "group": "Voice Agent",
+    "platform": "Backend",
+    "kind": "AI commerce platform",
+    "description": "A multi-tenant platform for inbound and outbound AI calls. Agents look up orders and hand off to human support, while the platform processes transcripts, follow-ups, and billing.",
+    "tech": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pgvector",
+      "Redis Streams",
+      "Vapi",
+      "OpenTelemetry"
+    ],
+    "image": "/diagrams/voice-agent-architecture.svg",
+    "diagram": "/diagrams/voice-agent-architecture.svg",
+    "coverFit": "contain",
+    "coverBg": "#ffffff",
+    "github": "https://github.com/lakshay-goyal/voice_agent"
+  },
+  {
+    "title": "Manim Tutor",
+    "group": "Manim Tutor",
+    "platform": "Web",
+    "kind": "AI video tutor",
+    "description": "A chat-based tutor that turns questions into narrated Manim animations. Follow-up prompts can revise individual scenes, and each version stays available in the lesson history.",
+    "tech": [
+      "Python",
+      "Manim",
+      "Kokoro",
+      "OpenRouter",
+      "React",
+      "PostgreSQL"
+    ],
+    "image": "/Image/ManimTutor.png",
+    "github": "https://github.com/lakshay-goyal/manim-tutor",
+    "live": "https://manim.lakshaygoyal.in/",
+    "videoLink": "/video/ManimTutor.mp4"
+  },
+  {
     "title": "Unlovable — App Builder",
     "group": "Unlovable",
     "platform": "Web",
