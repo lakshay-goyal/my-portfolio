@@ -329,14 +329,18 @@ const projectGroups = Object.values(
 });
 
 function ProjectMedia({ apps, onOpen, showAction = false }) {
+  const hasMultipleApps = apps.length > 1;
+
   return (
-    <div className={apps.length > 1 ? "grid grid-cols-2 gap-x-4 gap-y-6 max-[640px]:grid-cols-1" : ""}>
+    <div className={hasMultipleApps ? "grid grid-cols-2 gap-x-4 gap-y-6 max-[640px]:grid-cols-1" : ""}>
       {apps.map((app) => (
         <figure className="m-0 min-w-0" key={app.title}>
           <MediaCover item={app} title={app.title} onOpen={onOpen} aspect="aspect-[1.6]" />
-          <figcaption className={`mt-2 ${styles.meta}`}>
-            {app.platform}{(showAction || apps.length === 1) && (app.videoLink ? " · play demo" : " · view architecture")}
-          </figcaption>
+          {hasMultipleApps && (
+            <figcaption className={`mt-2 ${styles.meta}`}>
+              {app.platform}{showAction && (app.videoLink ? " · play demo" : " · view architecture")}
+            </figcaption>
+          )}
         </figure>
       ))}
     </div>
