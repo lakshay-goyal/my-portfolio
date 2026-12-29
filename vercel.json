@@ -9,7 +9,7 @@
           "value": "harness.notes.lakshaygoyal.in"
         }
       ],
-      "dest": "https://harness-vault.vercel.app/$1"
+      "dest": "https://harness-notes.vercel.app/$1"
     },
     { "handle": "filesystem" },
     {
